@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPulse - Hydration Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-shapes"></div>
+    <div class="water-waves"></div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-brand">
+            <div class="brand-icon small">
+                <i class="fas fa-tint"></i>
+            </div>
+            <div>
+                <span class="brand-name">AquaPulse</span>
+                <div class="brand-tagline" id="welcomeUser">Welcome back!</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <div class="nav-menu">
+                <button class="nav-item" onclick="window.location.href='dashboard.html'" title="Dashboard">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button class="nav-item" onclick="window.location.href='analytics.html'" title="Analytics">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button class="nav-item" onclick="window.location.href='profile.html'" title="Profile">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+            <div class="user-menu">
+                <span class="user-email" id="userEmail"></span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+        <div class="dashboard-grid">
+            <!-- Hero: Progress Circle + Drink Button -->
+            <section class="card glass-card hero-section">
+                <div class="hero-content">
+                    <div class="streak-badge" id="streakBadge">
+                        <i class="fas fa-fire"></i>
+                        <span id="streakCount">0</span> day streak!
+                    </div>
+                    <div class="progress-wrapper">
+                        <svg class="progress-ring" viewBox="0 0 220 220">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0ea5e9"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-bg" cx="110" cy="110" r="95"/>
+                            <circle id="progressCircle" class="progress-fill" cx="110" cy="110" r="95"
+                                stroke="url(#progressGradient)" stroke-dasharray="597" stroke-dashoffset="597"/>
+                        </svg>
+                        <div class="progress-inner">
+                            <span class="progress-value" id="percentDisplay">0%</span>
+                            <span class="progress-label">Daily goal: 3L</span>
+                        </div>
+                    </div>
+                    <div class="intake-display">
+                        <span class="intake-count" id="glassCount">0</span>
+                        <span class="intake-divider">/</span>
+                        <span class="intake-goal" id="glassGoal">8</span>
+                        <span class="intake-unit">glasses</span>
+                    </div>
+                    <button class="btn-drink" onclick="addGlass()">
+                        <span class="btn-drink-icon glass-anim" id="glassAnim">💧</span>
+                        <span>Drink Water</span>
+                    </button>
+                    <p class="hero-subtitle" id="motivationText">Let's reach 3 liters today – one glass at a time.</p>
+                </div>
+            </section>
+
+            <!-- Stats Row -->
+            <section class="card glass-card stats-card">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Today's Progress
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-value" id="statCurrent">0</span>
+                        <span class="stat-label">Glasses</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="statGoalGlasses">8</span>
+                        <span class="stat-label">Goal (3L)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="statPercent">0%</span>
+                        <span class="stat-label">Complete</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="statRemaining">8</span>
+                        <span class="stat-label">Remaining</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="card glass-card quick-actions-card">
+                <h3 class="card-title">
+                    <i class="fas fa-bolt"></i>
+                    Quick Actions
+                </h3>
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" onclick="addGlass()">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Glass</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="removeGlass()">
+                        <i class="fas fa-minus-circle"></i>
+                        <span>Remove Glass</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="resetDaily()">
+                        <i class="fas fa-redo"></i>
+                        <span>Reset Day</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="toggleReminders()">
+                        <i class="fas fa-bell" id="reminderIcon"></i>
+                        <span id="reminderText">Enable Reminders</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Today's Intake History -->
+            <section class="card glass-card history-section">
+                <h3 class="card-title">
+                    <i class="fas fa-clock"></i>
+                    Today's Intake Timeline
+                </h3>
+                <p class="history-subtitle">Track your hydration pattern throughout the day</p>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No intake recorded today yet. Start your hydration journey!</p>
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section class="card glass-card achievements-section">
+                <h3 class="card-title">
+                    <i class="fas fa-trophy"></i>
+                    Recent Achievements
+                </h3>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h4>First Glass</h4>
+                        <p>Drink your first glass of water</p>
+                    </div>
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Daily Goal</h4>
+                        <p>Complete your 3L daily goal</p>
+                    </div>
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h4>3-Day Streak</h4>
+                        <p>Maintain hydration for 3 days</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Benefits Section -->
+            <section class="card glass-card benefits-section">
+                <h3 class="card-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Benefits of Staying Hydrated
+                </h3>
+                <div class="benefits-grid">
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Improved Brain Function</h4>
+                        <p>Hydration keeps your focus sharp and supports cognitive performance.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4>Better Skin Health</h4>
+                        <p>Water helps maintain skin elasticity and supports a healthy glow.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Increased Energy</h4>
+                        <p>Steady intake keeps your energy levels stable throughout the day.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Detoxification</h4>
+                        <p>Hydration supports your kidneys and helps flush out waste efficiently.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Weight Management</h4>
+                        <p>Drinking water before meals can reduce overeating and support metabolism.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h4>Better Recovery</h4>
+                        <p>Hydration aids muscle recovery and helps your body bounce back faster.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Hydration Tips -->
+            <section class="card glass-card tips-section">
+                <h3 class="card-title">
+                    <i class="fas fa-info-circle"></i>
+                    Hydration Tips
+                </h3>
+                <div class="tips-carousel" id="tipsCarousel">
+                    <div class="tip-item active">
+                        <i class="fas fa-sun"></i>
+                        <p>Start your day with a glass of water to rehydrate after sleep.</p>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-apple-alt"></i>
+                        <p>Eat water-rich foods like watermelon, cucumber, and oranges.</p>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Set hourly reminders to ensure consistent hydration.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Glass added!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        initDashboard();
+    </script>
+</body>
+</html>

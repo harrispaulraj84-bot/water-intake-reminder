@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPulse - Hydration Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="analytics-page">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-shapes"></div>
+    <div class="water-waves"></div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-brand">
+            <div class="brand-icon small">
+                <i class="fas fa-tint"></i>
+            </div>
+            <div>
+                <span class="brand-name">AquaPulse</span>
+                <div class="brand-tagline">Hydration Analytics</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <div class="nav-menu">
+                <button class="nav-item" onclick="window.location.href='dashboard.html'" title="Dashboard">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button class="nav-item active" onclick="window.location.href='analytics.html'" title="Analytics">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button class="nav-item" onclick="window.location.href='profile.html'" title="Profile">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+            <div class="user-menu">
+                <span class="user-email" id="analyticsUserEmail"></span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Analytics -->
+    <main class="analytics-main">
+        <!-- Analytics Hero Section -->
+        <section class="card glass-card analytics-hero">
+            <div class="analytics-hero-content">
+                <div>
+                    <h1>Hydration Analytics</h1>
+                    <p>Understand your drinking habits with daily, weekly and monthly insights.</p>
+                </div>
+                <div class="analytics-filters">
+                    <button class="chip active" data-range="daily" onclick="updateAnalyticsRange('daily')">
+                        <i class="fas fa-calendar-day"></i>
+                        Daily
+                    </button>
+                    <button class="chip" data-range="weekly" onclick="updateAnalyticsRange('weekly')">
+                        <i class="fas fa-calendar-week"></i>
+                        Weekly
+                    </button>
+                    <button class="chip" data-range="monthly" onclick="updateAnalyticsRange('monthly')">
+                        <i class="fas fa-calendar-alt"></i>
+                        Monthly
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="analytics-stats-grid">
+            <div class="card glass-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-glass-water"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Total Glasses</h3>
+                    <span class="stat-value" id="totalGlasses">0</span>
+                    <span class="stat-change positive">+12% from last period</span>
+                </div>
+            </div>
+            <div class="card glass-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Current Streak</h3>
+                    <span class="stat-value" id="currentStreak">0</span>
+                    <span class="stat-change">days</span>
+                </div>
+            </div>
+            <div class="card glass-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Goals Completed</h3>
+                    <span class="stat-value" id="goalsCompleted">0</span>
+                    <span class="stat-change positive">Great progress!</span>
+                </div>
+            </div>
+            <div class="card glass-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Average Success</h3>
+                    <span class="stat-value" id="avgSuccess">0%</span>
+                    <span class="stat-change positive">Keep it up!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="analytics-grid">
+            <div class="card glass-card analytics-chart-card">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-line"></i>
+                    Hydration Trend
+                </h3>
+                <div class="chart-container">
+                    <canvas id="hydrationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card glass-card analytics-chart-card">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-pie"></i>
+                    Goal Completion
+                </h3>
+                <div class="chart-container">
+                    <canvas id="goalChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card glass-card analytics-chart-card">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Weekly Comparison
+                </h3>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card glass-card analytics-summary-card">
+                <h3 class="card-title">
+                    <i class="fas fa-list-alt"></i>
+                    Detailed Summary
+                </h3>
+                <div class="analytics-summary-grid" id="analyticsSummary">
+                    <!-- Filled by script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="card glass-card insights-section">
+            <h3 class="card-title">
+                <i class="fas fa-lightbulb"></i>
+                Personalized Insights
+            </h3>
+            <div class="insights-grid" id="insightsGrid">
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Best Hydration Time</h4>
+                    <p>You drink most water between <strong>8-10 AM</strong>. Keep up the morning routine!</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Improvement Trend</h4>
+                    <p>Your hydration has improved by <strong>25%</strong> this week. Excellent progress!</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h4>Needs Attention</h4>
+                    <p>You tend to drink less water after <strong>6 PM</strong>. Try setting evening reminders.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Export Section -->
+        <section class="card glass-card export-section">
+            <h3 class="card-title">
+                <i class="fas fa-download"></i>
+                Export Your Data
+            </h3>
+            <p>Download your hydration data for personal records or sharing with healthcare providers.</p>
+            <div class="export-buttons">
+                <button class="btn-export" onclick="exportData('csv')">
+                    <i class="fas fa-file-csv"></i>
+                    Export as CSV
+                </button>
+                <button class="btn-export" onclick="exportData('json')">
+                    <i class="fas fa-file-code"></i>
+                    Export as JSON
+                </button>
+                <button class="btn-export" onclick="printReport()">
+                    <i class="fas fa-print"></i>
+                    Print Report
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        initAnalyticsPage();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+{
+  "name": "aquavitals-water-tracker",
+  "version": "1.0.0",
+  "description": "AquaVitals - professional full-stack water intake tracker with analytics and smart reminders.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "water",
+    "hydration",
+    "tracker",
+    "health-tech",
+    "analytics"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

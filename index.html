@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPulse - Track Your Hydration, Improve Your Health</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="landing-page">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-shapes"></div>
+    <div class="water-waves"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <i class="fas fa-tint"></i>
+            </div>
+            <span class="brand-name">AquaPulse</span>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-nav" onclick="window.location.href='login.html'">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </button>
+            <button class="btn-nav btn-primary" onclick="window.location.href='login.html'">
+                <i class="fas fa-rocket"></i>
+                Get Started
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="landing-main">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>#1 Hydration Tracking App</span>
+                </div>
+                <h1 class="hero-title">
+                    Track Your Hydration
+                    <span class="gradient-text">Improve Your Health</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Join thousands of health-conscious individuals who have transformed their wellness journey 
+                    with smart hydration tracking. Stay energized, focused, and healthy with AquaPulse.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-hero btn-primary" onclick="window.location.href='login.html'">
+                        <i class="fas fa-play"></i>
+                        Start Your Journey
+                    </button>
+                    <button class="btn-hero btn-secondary" onclick="scrollToBenefits()">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2M+</span>
+                        <span class="stat-label">Glasses Tracked</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9★</span>
+                        <span class="stat-label">User Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-preview">
+                            <div class="preview-header">
+                                <div class="preview-brand">
+                                    <i class="fas fa-tint"></i>
+                                    <span>AquaPulse</span>
+                                </div>
+                            </div>
+                            <div class="preview-progress">
+                                <div class="circular-progress">
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                            <div class="preview-stats">
+                                <div class="preview-stat">
+                                    <span>6</span>
+                                    <span>Glasses</span>
+                                </div>
+                                <div class="preview-stat">
+                                    <span>2</span>
+                                    <span>Remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits-section" id="benefits">
+            <div class="section-header">
+                <h2 class="section-title">Why Stay Hydrated?</h2>
+                <p class="section-subtitle">Discover the transformative benefits of proper hydration</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Better Brain Function</h3>
+                    <p>Improve focus, memory, and cognitive performance through optimal hydration levels.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Healthy Glowing Skin</h3>
+                    <p>Achieve radiant, youthful skin with improved elasticity and natural moisture balance.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Increased Energy</h3>
+                    <p>Combat fatigue and maintain steady energy levels throughout your busy day.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Detoxification</h3>
+                    <p>Support kidney function and natural toxin elimination for better overall health.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Better Digestion</h3>
+                    <p>Enhance nutrient absorption and maintain healthy digestive function.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Improved Performance</h3>
+                    <p>Maximize physical performance and accelerate muscle recovery.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="section-header">
+                <h2 class="section-title">Smart Features</h2>
+                <p class="section-subtitle">Everything you need for perfect hydration tracking</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Track daily, weekly, and monthly hydration patterns with beautiful charts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Reminders</h3>
+                    <p>Get intelligent notifications to keep you hydrated throughout the day.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Streak Tracking</h3>
+                    <p>Build healthy habits with our motivating streak system and achievements.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Dark Mode</h3>
+                    <p>Enjoy comfortable viewing day or night with our elegant dark theme.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Health?</h2>
+                <p class="cta-subtitle">Start your hydration journey today and feel the difference tomorrow.</p>
+                <button class="btn-cta" onclick="window.location.href='login.html'">
+                    <i class="fas fa-rocket"></i>
+                    Get Started Free
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <span class="brand-name">AquaPulse</span>
+                <p>Your smart hydration companion for better health.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#benefits">Benefits</a>
+                    <a href="analytics.html">Analytics</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AquaPulse. All rights reserved. Made with 💧 for better health.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        initLandingPage();
+    </script>
+</body>
+</html>

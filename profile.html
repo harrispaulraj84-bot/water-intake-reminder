@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPulse - User Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="profile-page">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="floating-shapes"></div>
+    <div class="water-waves"></div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-brand">
+            <div class="brand-icon small">
+                <i class="fas fa-tint"></i>
+            </div>
+            <div>
+                <span class="brand-name">AquaPulse</span>
+                <div class="brand-tagline">User Profile</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <div class="nav-menu">
+                <button class="nav-item" onclick="window.location.href='dashboard.html'" title="Dashboard">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button class="nav-item" onclick="window.location.href='analytics.html'" title="Analytics">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button class="nav-item active" onclick="window.location.href='profile.html'" title="Profile">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+            <div class="user-menu">
+                <span class="user-email" id="profileUserEmail"></span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Profile -->
+    <main class="profile-main">
+        <!-- Profile Hero Section -->
+        <section class="card glass-card profile-hero">
+            <div class="profile-hero-content">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <button class="avatar-edit" onclick="editAvatar()">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileUsername">Loading...</h1>
+                    <p id="profileEmail">Loading...</p>
+                    <div class="profile-badges">
+                        <span class="badge">
+                            <i class="fas fa-star"></i>
+                            Premium Member
+                        </span>
+                        <span class="badge">
+                            <i class="fas fa-calendar-check"></i>
+                            Since <span id="memberSince">2024</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-profile" onclick="editProfile()">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button class="btn-profile btn-secondary" onclick="viewSettings()">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="profile-stats-grid">
+            <div class="card glass-card profile-stat-card">
+                <div class="profile-stat-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="profile-stat-content">
+                    <h3>Current Streak</h3>
+                    <span class="profile-stat-value" id="profileStreak">0</span>
+                    <span class="profile-stat-label">days</span>
+                </div>
+            </div>
+            <div class="card glass-card profile-stat-card">
+                <div class="profile-stat-icon">
+                    <i class="fas fa-glass-water"></i>
+                </div>
+                <div class="profile-stat-content">
+                    <h3>Total Glasses</h3>
+                    <span class="profile-stat-value" id="profileTotalGlasses">0</span>
+                    <span class="profile-stat-label">glasses</span>
+                </div>
+            </div>
+            <div class="card glass-card profile-stat-card">
+                <div class="profile-stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="profile-stat-content">
+                    <h3>Goals Completed</h3>
+                    <span class="profile-stat-value" id="profileGoalsCompleted">0</span>
+                    <span class="profile-stat-label">goals</span>
+                </div>
+            </div>
+            <div class="card glass-card profile-stat-card">
+                <div class="profile-stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="profile-stat-content">
+                    <h3>Success Rate</h3>
+                    <span class="profile-stat-value" id="profileSuccessRate">0%</span>
+                    <span class="profile-stat-label">average</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="card glass-card achievements-section">
+            <h3 class="card-title">
+                <i class="fas fa-trophy"></i>
+                Achievements
+            </h3>
+            <div class="achievements-list" id="achievementsList">
+                <div class="achievement-item unlocked">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4>First Glass</h4>
+                        <p>Drink your first glass of water</p>
+                        <span class="achievement-date">Unlocked on Day 1</span>
+                    </div>
+                </div>
+                <div class="achievement-item unlocked">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4>Daily Goal</h4>
+                        <p>Complete your 3L daily goal</p>
+                        <span class="achievement-date">Unlocked on Day 1</span>
+                    </div>
+                </div>
+                <div class="achievement-item locked">
+                    <div class="achievement-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4>3-Day Streak</h4>
+                        <p>Maintain hydration for 3 days</p>
+                        <span class="achievement-date">2/3 days completed</span>
+                    </div>
+                </div>
+                <div class="achievement-item locked">
+                    <div class="achievement-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h4>7-Day Streak</h4>
+                        <p>Maintain hydration for a week</p>
+                        <span class="achievement-date">Not started</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hydration History -->
+        <section class="card glass-card history-section">
+            <h3 class="card-title">
+                <i class="fas fa-history"></i>
+                Recent Hydration History
+            </h3>
+            <div class="history-table" id="historyTable">
+                <!-- Filled by script -->
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="card glass-card settings-section">
+            <h3 class="card-title">
+                <i class="fas fa-cog"></i>
+                Settings
+            </h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Daily Goal</h4>
+                        <p>Set your daily hydration target</p>
+                    </div>
+                    <div class="setting-control">
+                        <select id="dailyGoalSelect" onchange="updateDailyGoal()">
+                            <option value="6">6 Glasses (1.5L)</option>
+                            <option value="8" selected>8 Glasses (2L)</option>
+                            <option value="10">10 Glasses (2.5L)</option>
+                            <option value="12">12 Glasses (3L)</option>
+                            <option value="14">14 Glasses (3.5L)</option>
+                            <option value="16">16 Glasses (4L)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Reminder Notifications</h4>
+                        <p>Get hourly reminders to drink water</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="switch">
+                            <input type="checkbox" id="reminderToggle" onchange="toggleReminders()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Dark Mode</h4>
+                        <p>Toggle dark theme for comfortable viewing</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle" onchange="toggleTheme()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Sound Effects</h4>
+                        <p>Play sounds when adding glasses</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Management -->
+        <section class="card glass-card data-section">
+            <h3 class="card-title">
+                <i class="fas fa-database"></i>
+                Data Management
+            </h3>
+            <div class="data-actions">
+                <button class="btn-data" onclick="exportAllData()">
+                    <i class="fas fa-download"></i>
+                    Export All Data
+                </button>
+                <button class="btn-data btn-danger" onclick="clearAllData()">
+                    <i class="fas fa-trash"></i>
+                    Clear All Data
+                </button>
+            </div>
+            <p class="data-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                Clearing data will permanently delete all your hydration history and settings.
+            </p>
+        </section>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeEditProfile()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editProfileForm">
+                <div class="input-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="input-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditProfile()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        initProfilePage();
+    </script>
+</body>
+</html>
